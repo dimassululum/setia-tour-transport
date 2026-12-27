@@ -40,7 +40,7 @@ export const tourPackages: TourPackage[] = [
     duration: "1 Hari (±12 Jam)",
     summary: "Nikmati sunrise Gunung Bromo secara praktis tanpa perlu menginap.",
     category: "bromo",
-    featured: true,
+    featured: false,
     destinations: [
       "Penanjakan / Viewpoint Sunrise",
       "Kawah Bromo & Pura Luhur Poten",
@@ -158,7 +158,7 @@ export const tourPackages: TourPackage[] = [
     duration: "2 Hari 1 Malam",
     summary: "Liburan santai keluarga, wisata edukasi, dan kuliner khas Malang Raya.",
     category: "batu",
-    featured: true,
+    featured: false,
     destinations: [
       "Wisata Alam & Taman Rekreasi Batu",
       "Wisata Petik Apel",
@@ -195,7 +195,7 @@ export const tourPackages: TourPackage[] = [
     duration: "3 Hari 2 Malam",
     summary: "Rute lengkap favorit keluarga & rombongan kantor tanpa jadwal padat.",
     category: "bromo",
-    featured: true,
+    featured: false,
     destinations: [
       "Sunrise & Kawah Gunung Bromo",
       "Jatim Park / Museum Angkut",

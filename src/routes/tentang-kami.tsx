@@ -1,10 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Award, Clock, HeartHandshake, Instagram, ShieldCheck, Users } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  Clock,
+  HeartHandshake,
+  Instagram,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  User,
+  Users,
+} from "lucide-react";
 
-import imgGroup from "@/assets/setia-bromo-group.jpg";
-import imgMpv from "@/assets/setia-armada-mpv-batu.jpg";
-import imgPantai from "@/assets/setia-pantai-malang.jpg";
-import imgBus from "@/assets/setia-armada-bus.jpg";
+import { BookingForm } from "@/components/BookingForm";
 import { Section, SectionHeading } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
@@ -12,17 +21,17 @@ import { site } from "@/lib/site";
 export const Route = createFileRoute("/tentang-kami")({
   head: () => ({
     meta: [
-      { title: `Tentang ${site.name} — ${site.legalEntity}` },
+      { title: `Tentang Kami & Kontak — ${site.name} (${site.legalEntity})` },
       {
         name: "description",
         content:
-          "Lebih dari 5 tahun mendampingi wisatawan perorangan, keluarga, hingga perusahaan dan instansi menjelajahi Gunung Bromo, Malang, dan Batu secara resmi.",
+          "Profil, legalitas resmi PT. SAM JAYA MAKMUR (No. Izin Wisata 9120206131902), lokasi kantor Sengkaling Malang, dan kontak reservasi Setia Tour & Transport.",
       },
-      { property: "og:title", content: `Tentang ${site.name} — ${site.legalEntity}` },
+      { property: "og:title", content: `Tentang Kami & Kontak — ${site.name}` },
       {
         property: "og:description",
         content:
-          "Profil & legalitas usaha Setia Tour & Transport (PT. SAM JAYA MAKMUR, No. Izin Wisata 9120206131902).",
+          "WhatsApp 0818-0387-2387, Telepon Kantor 0341-5032106, Kontak Person Ronal Setiawan, Jl. Melati III No. 2, Sengkaling, Malang.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -54,25 +63,6 @@ const values = [
   },
 ] as const;
 
-const galleryPhotos = [
-  {
-    src: imgGroup,
-    alt: "Rombongan wisata di penanjakan Gunung Bromo",
-  },
-  {
-    src: imgMpv,
-    alt: "Kebun apel dan perbukitan Batu Malang",
-  },
-  {
-    src: imgPantai,
-    alt: "Pantai selatan Kabupaten Malang",
-  },
-  {
-    src: imgBus,
-    alt: "Armada bus pariwisata Setia Tour & Transport di Malang",
-  },
-] as const;
-
 function AboutPage() {
   return (
     <>
@@ -90,7 +80,7 @@ function AboutPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button variant="hero" size="lg" asChild>
-                <Link to="/kontak">Hubungi Kami</Link>
+                <a href="#kontak">Hubungi Kami</a>
               </Button>
               <Button variant="outline" size="lg" asChild>
                 <Link to="/paket-wisata-bromo">Lihat Paket Wisata</Link>
@@ -130,7 +120,6 @@ function AboutPage() {
         <SectionHeading
           eyebrow="Komitmen Kami"
           title="Layanan tertata rapi dari konsultasi hingga kepulangan"
-          desc="Setiap perjalanan disiapkan dengan standar operasional jelas untuk kenyamanan keluarga maupun rombongan instansi."
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v) => (
@@ -148,74 +137,87 @@ function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="sand">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading
-            eyebrow="Dokumentasi"
-            title="Momen Bersama Tamu Kami"
-            desc="Cuplikan perjalanan wisata bersama keluarga, komunitas, perusahaan, dan instansi di Malang Raya."
-          />
-          <a
-            href={site.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-primary"
-          >
-            <Instagram className="h-4 w-4" />
-            <span>{site.instagramHandle}</span>
-          </a>
-        </div>
+      <Section tone="sand" className="scroll-mt-20">
+        <div id="kontak" className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="space-y-6">
+            <SectionHeading
+              eyebrow="Kontak & Lokasi"
+              title="Kantor Resmi Sengkaling, Malang"
+            />
 
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {galleryPhotos.map((photo) => (
-            <div
-              key={photo.alt}
-              className="aspect-[4/3] overflow-hidden rounded-2xl border border-border/80 bg-card shadow-soft"
-            >
-              <img
-                src={photo.src}
-                alt={photo.alt}
+            <div className="space-y-3">
+              {[
+                {
+                  icon: MapPin,
+                  label: "Alamat Kantor",
+                  value: site.address,
+                },
+                {
+                  icon: MessageCircle,
+                  label: "WhatsApp & Telepon",
+                  value: `${site.whatsappDisplay} (WA) · ${site.phoneSecondary} · ${site.officePhone} (Kantor)`,
+                },
+                {
+                  icon: Clock,
+                  label: "Jam Operasional",
+                  value: site.operational,
+                },
+                {
+                  icon: User,
+                  label: "Kontak Person",
+                  value: site.contactPerson,
+                },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="flex gap-3.5 rounded-2xl border border-border/80 bg-card p-4 shadow-soft"
+                >
+                  <item.icon className="mt-0.5 h-5 w-5 shrink-0 text-pine" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      {item.label}
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-foreground">{item.value}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-soft">
+              <iframe
+                src={site.googleMapsEmbedUrl}
+                title="Peta Lokasi Kantor Setia Tour & Transport di Sengkaling, Malang"
                 loading="lazy"
-                width={1000}
-                height={750}
-                className="h-full w-full object-cover"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-56 w-full border-0"
               />
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 px-4 py-3 text-xs">
+                <a
+                  href={site.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-foreground transition-colors hover:text-primary"
+                >
+                  Buka di Google Maps <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <Instagram className="h-3.5 w-3.5" /> {site.instagramHandle}
+                </a>
+              </div>
             </div>
-          ))}
-        </div>
-      </Section>
+          </div>
 
-      <Section>
-        <SectionHeading
-          eyebrow="Klien Kami"
-          title="Dipercaya Perusahaan, Dinas & Lembaga Pendidikan"
-          desc="Portofolio sebagian klien korporat, instansi pemerintahan, rumah sakit, dan sekolah yang telah bekerja sama bersama kami."
-        />
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {site.clients.map((clientName) => (
-            <div
-              key={clientName}
-              className="rounded-xl border border-border/80 bg-sand px-3.5 py-3.5 text-center text-xs font-semibold text-foreground"
-            >
-              {clientName}
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-3">
-          {[
-            { icon: ShieldCheck, label: "Badan Hukum", value: `${site.legalEntity} (${site.licenseNumber})` },
-            { icon: Clock, label: "Layanan", value: "Private Trip, Corporate & Dinas, Sewa Armada" },
-            { icon: Users, label: "Alamat Kantor", value: site.address },
-          ].map((item) => (
-            <div
-              key={item.label}
-              className="rounded-2xl border border-border/80 bg-card p-6 shadow-soft"
-            >
-              <span className="eyebrow">{item.label}</span>
-              <p className="mt-3 text-sm font-semibold text-foreground">{item.value}</p>
-            </div>
-          ))}
+          <div data-hide-fab="true" className="lg:self-start">
+            <BookingForm
+              title="Kirim Pesan Cepat"
+              subtitle=""
+            />
+          </div>
         </div>
       </Section>
     </>

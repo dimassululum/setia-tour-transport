@@ -1,18 +1,23 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, MessageCircle } from "lucide-react";
 
 import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { site, waLink } from "@/lib/site";
 
 const nav = [
   { to: "/", label: "Beranda" },
   { to: "/paket-wisata-bromo", label: "Paket Wisata" },
   { to: "/sewa-mobil-malang", label: "Armada" },
-  { to: "/blog", label: "Blog" },
-  { to: "/tentang-kami", label: "Tentang Kami" },
-  { to: "/kontak", label: "Kontak" },
+  { to: "/tentang-kami", label: "Tentang & Kontak" },
 ] as const;
 
 const defaultWaMessage =
@@ -22,77 +27,100 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur">
-      <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3">
-        <Link to="/" className="min-w-0" onClick={() => setOpen(false)}>
-          <BrandLogo />
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0F2A44] text-white">
+      <div className="container-page flex items-center justify-between gap-4 py-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <Link to="/" className="min-w-0 justify-self-start" onClick={() => setOpen(false)}>
+          <BrandLogo variant="inverted" />
         </Link>
 
-        <div className="flex items-center gap-2">
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigasi Utama">
-            {nav.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                activeOptions={{ exact: item.to === "/" }}
-                className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                activeProps={{ className: "text-foreground font-semibold" }}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <Button variant="hero" size="sm" className="hidden sm:inline-flex" asChild>
-            <a
-              href={waLink(defaultWaMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
+        <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Navigasi Utama">
+          {nav.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              activeOptions={{ exact: item.to === "/" }}
+              className="rounded-md px-3.5 py-2 text-sm font-medium text-white/85 transition-colors hover:text-white"
+              activeProps={{ className: "text-white font-semibold" }}
             >
-              <MessageCircle /> WhatsApp
-            </a>
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="lg:hidden"
-            aria-label={open ? "Tutup menu" : "Buka menu"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X /> : <Menu />}
-          </Button>
-        </div>
-      </div>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-      {open && (
-        <nav className="border-t border-border/80 bg-background lg:hidden" aria-label="Navigasi Mobile">
-          <div className="container-page grid gap-1 py-3">
-            {nav.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                activeOptions={{ exact: item.to === "/" }}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-secondary/60"
-                activeProps={{ className: "bg-secondary text-foreground font-semibold" }}
+        <div className="flex items-center justify-end gap-2 justify-self-end">
+          <a
+            href={waLink(defaultWaMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden h-9 items-center justify-center gap-2 rounded-full bg-[#D96B16] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#C25B0E] lg:inline-flex"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            <span>WhatsApp</span>
+          </a>
+
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-9 w-9 rounded-[10px] border border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white lg:hidden"
+                aria-label="Buka menu navigasi"
               >
-                {item.label}
-              </Link>
-            ))}
-            <div className="mt-2 border-t border-border/70 pt-3 sm:hidden">
-              <Button variant="hero" size="default" className="w-full" asChild>
+                <Menu className="h-5 w-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              data-site-theme="setia"
+              className="flex w-[82vw] max-w-[320px] flex-col p-0"
+            >
+              <SheetTitle className="sr-only">Navigasi {site.name}</SheetTitle>
+              <SheetDescription className="sr-only">
+                Menu utama website {site.name}.
+              </SheetDescription>
+
+              <div className="border-b border-border px-5 py-4 pr-12">
+                <Link to="/" onClick={() => setOpen(false)} className="inline-block">
+                  <BrandLogo />
+                </Link>
+              </div>
+
+              <nav
+                aria-label="Navigasi Mobile"
+                className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-5"
+              >
+                {nav.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    activeOptions={{ exact: item.to === "/" }}
+                    onClick={() => setOpen(false)}
+                    className="rounded-xl px-3.5 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground"
+                    activeProps={{
+                      className: "bg-secondary text-foreground font-semibold",
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+
+              <div className="border-t border-border p-4">
                 <a
                   href={waLink(defaultWaMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#D96B16] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#C25B0E]"
                 >
-                  <MessageCircle /> Konsultasi via WhatsApp
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  <span>Konsultasi via WhatsApp</span>
                 </a>
-              </Button>
-            </div>
-          </div>
-        </nav>
-      )}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
     </header>
   );
 }

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Map, ShieldCheck, UserCheck, Users, Wrench } from "lucide-react";
+import { CarFront, Fuel, Map, ShieldCheck, UserCheck, Users, Wrench } from "lucide-react";
 
 import { BookingDrawer } from "@/components/BookingDrawer";
 import { PageHero, Section, SectionHeading } from "@/components/blocks";
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/sewa-mobil-malang")({
       {
         name: "description",
         content:
-          "Sewa Mobil Keluarga/MPV, Minibus Hiace/Elf, hingga Bus Pariwisata Medium & Big Bus di Malang lengkap dengan sopir dan kru resmi PT. SAM JAYA MAKMUR.",
+          "Sewa Mobil Keluarga/MPV (4–7 kursi), Minibus Hiace/Elf (12–19 kursi), hingga Bus Pariwisata Medium & Big Bus (30–59 kursi) di Malang lengkap dengan sopir dan kru resmi.",
       },
       { property: "og:title", content: `Sewa Mobil & Bus Pariwisata Malang — ${site.name}` },
       {
@@ -36,20 +36,16 @@ const fleetStandards = [
 function SewaPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Armada Kami"
-        title="Sewa Mobil & Bus Pariwisata Malang"
-        desc="Unit terawat dengan sopir dan kru berpengalaman untuk perjalanan dalam maupun luar Kota Malang."
-      />
+      <PageHero title="Sewa Mobil & Bus Pariwisata Malang" />
 
       <Section>
         <div className="grid gap-6 md:grid-cols-3">
-          {fleet.map((v, idx) => (
+          {fleet.map((v) => (
             <article
               key={v.slug}
               className="flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-card shadow-soft"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-secondary">
+              <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
                 <img
                   src={v.image}
                   alt={v.imageAlt}
@@ -58,44 +54,36 @@ function SewaPage() {
                   height={900}
                   className="h-full w-full object-cover"
                 />
+                <span className="absolute left-3 top-3 rounded-md bg-background/95 px-2.5 py-1 text-[11px] font-semibold text-foreground shadow-sm">
+                  {v.badge}
+                </span>
               </div>
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <span
-                    className={`inline-block rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${
-                      idx === 2
-                        ? "bg-secondary text-foreground"
-                        : "bg-pine-soft text-pine"
-                    }`}
-                  >
-                    {v.badge}
-                  </span>
-                  <h2 className="mt-3 font-display text-xl font-bold text-foreground">
-                    {v.name}
-                  </h2>
+                  <h2 className="font-display text-xl font-bold text-foreground">{v.name}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.note}</p>
 
-                  <dl className="mt-4 space-y-2 text-sm text-muted-foreground">
-                    <div className="flex items-start gap-2">
-                      <Users className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
-                      <span>{v.seats}</span>
+                  <dl className="mt-4 space-y-2.5 border-t border-border/70 pt-4 text-sm text-muted-foreground">
+                    <div className="flex items-start gap-2.5">
+                      <CarFront className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
+                      <span>
+                        <strong className="font-semibold text-foreground">Unit:</strong> {v.units}
+                      </span>
                     </div>
-                    <div className="flex items-start gap-2">
-                      <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
-                      <span>{v.serviceMode}</span>
+                    <div className="flex items-start gap-2.5">
+                      <Users className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
+                      <span>
+                        <strong className="font-semibold text-foreground">Kapasitas:</strong>{" "}
+                        {v.seats}
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <Fuel className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
+                      <span>
+                        <strong className="font-semibold text-foreground">Skema:</strong> {v.scheme}
+                      </span>
                     </div>
                   </dl>
-
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {v.facilities.map((f) => (
-                      <li
-                        key={f}
-                        className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground"
-                      >
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
                 <div className="mt-6 border-t border-border/70 pt-5">
@@ -104,7 +92,7 @@ function SewaPage() {
                     defaultUnit={v.name}
                     lockService
                     title={`Cek Ketersediaan ${v.name}`}
-                    subtitle="Unit termasuk sopir & kru berpengalaman."
+                    subtitle="Sampaikan tanggal pemakaian dan rute perjalanan Anda."
                     triggerLabel="Cek Ketersediaan"
                     triggerVariant="ink"
                     triggerSize="lg"
@@ -131,7 +119,6 @@ function SewaPage() {
             <SectionHeading
               eyebrow="Cakupan Layanan"
               title="Armada siap melayani berbagai agenda perjalanan"
-              desc={`Semua unit dikelola secara profesional oleh ${site.legalEntity} untuk keamanan dan kenyamanan perjalanan Anda.`}
             />
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {fleetServiceHighlights.map((item) => (
@@ -150,14 +137,16 @@ function SewaPage() {
           </div>
 
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-soft">
-              <span className="eyebrow">Reservasi Cepat</span>
-              <h3 className="mt-2 font-display text-xl font-bold text-foreground">
+            <div
+              data-hide-fab="true"
+              className="rounded-3xl border border-border/80 bg-card p-6 shadow-soft"
+            >
+              <h3 className="font-display text-xl font-bold text-foreground">
                 Cek Ketersediaan &amp; Estimasi Sewa
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Sampaikan kategori armada, tanggal pemakaian, dan tujuan perjalanan Anda. Tim kami
-                akan membalas cepat lewat WhatsApp resmi ({site.whatsappDisplay}).
+                Sampaikan kategori armada, tanggal pemakaian, skema sewa (+ sopir atau All-In BBM),
+                dan tujuan perjalanan Anda.
               </p>
               <div className="mt-6">
                 <BookingDrawer

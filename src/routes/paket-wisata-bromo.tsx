@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { BookingDrawer } from "@/components/BookingDrawer";
 import { PageHero, Section } from "@/components/blocks";
-import { Button } from "@/components/ui/button";
 import { tourPackages } from "@/data/tours";
-import { site, waLink } from "@/lib/site";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type FilterKey = "semua" | "bromo" | "batu" | "corporate";
@@ -52,6 +51,11 @@ const filterTabs: { id: FilterKey; label: string }[] = [
   { id: "corporate", label: "Corporate & Custom" },
 ];
 
+function formatCardPrice(price: string, priceNote: string) {
+  if (price === "Konsultasi WA") return "Tanya estimasi";
+  return priceNote ? `${price} ${priceNote}` : price;
+}
+
 function WisataPage() {
   const { pathname } = useRouterState({ select: (state) => state.location });
   const { kategori } = Route.useSearch();
@@ -65,20 +69,17 @@ function WisataPage() {
     return <Outlet />;
   }
 
+  const isCorporateOnly = filter === "corporate";
   const visiblePackages =
     filter === "semua"
       ? tourPackages
-      : filter === "corporate"
+      : isCorporateOnly
         ? []
         : tourPackages.filter((tour) => tour.category === filter);
 
   return (
     <>
-      <PageHero
-        eyebrow="Paket Wisata"
-        title="Pilihan Paket Wisata Malang, Batu & Bromo"
-        desc="Seluruh paket bersifat private trip dengan penjemputan fleksibel di Malang, Batu, maupun Surabaya."
-      >
+      <PageHero title="Pilihan Paket Wisata Malang, Batu & Bromo">
         <div className="flex flex-wrap gap-2 pt-1" role="tablist" aria-label="Filter Paket Wisata">
           {filterTabs.map((tab) => {
             const active = filter === tab.id;
@@ -90,7 +91,7 @@ function WisataPage() {
                 aria-selected={active}
                 onClick={() => setFilter(tab.id)}
                 className={cn(
-                  "rounded-lg border px-4 py-2 text-sm font-medium transition-colors",
+                  "cursor-pointer rounded-lg border px-4 py-2 text-sm font-medium",
                   active
                     ? "border-navy bg-navy text-white shadow-sm"
                     : "border-border bg-card text-muted-foreground hover:border-navy/40 hover:text-foreground",
@@ -128,8 +129,7 @@ function WisataPage() {
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <span className="eyebrow">{tour.eyebrow}</span>
-                    <h2 className="mt-2.5 text-lg font-bold leading-snug text-foreground">
+                    <h2 className="text-lg font-bold leading-snug text-foreground">
                       {tour.title}
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -138,8 +138,7 @@ function WisataPage() {
                   </div>
                   <div className="mt-5 flex items-center justify-between gap-2 border-t border-border/70 pt-4">
                     <span className="text-sm font-bold text-pine">
-                      {tour.price}
-                      {tour.priceNote ? ` ${tour.priceNote}` : ""}
+                      {formatCardPrice(tour.price, tour.priceNote)}
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-foreground transition-colors group-hover:text-primary">
                       Lihat Program <ArrowRight className="h-3.5 w-3.5" />
@@ -153,21 +152,25 @@ function WisataPage() {
 
         <div
           className={cn(
-            "grid items-center gap-6 rounded-3xl border border-border/80 bg-ink p-7 text-ink-foreground shadow-lift sm:p-10 lg:grid-cols-12",
-            visiblePackages.length > 0 && "mt-12",
+            "grid items-center gap-6 rounded-3xl border border-border/80 bg-ink text-ink-foreground shadow-lift lg:grid-cols-12",
+            isCorporateOnly ? "p-7 sm:p-10" : "mt-12 p-6 sm:p-8",
           )}
         >
           <div className="lg:col-span-8">
-            <span className="eyebrow">Group &amp; Custom Trip</span>
-            <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
+            <h2
+              className={cn(
+                "font-bold text-white",
+                isCorporateOnly ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl",
+              )}
+            >
               Butuh Paket Corporate, Study Tour, atau Rute Custom?
             </h2>
-            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-foreground/75">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-foreground/75">
               Sesuaikan destinasi, jadwal kegiatan, pilihan hotel, dan dukungan administrasi resmi{" "}
               {site.legalEntity} untuk rombongan Anda.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+          <div className="flex lg:col-span-4 lg:justify-end">
             <BookingDrawer
               defaultService="corporate"
               lockService
@@ -177,17 +180,6 @@ function WisataPage() {
               triggerSize="lg"
               triggerClassName="w-full sm:w-auto"
             />
-            <Button variant="onInk" size="lg" className="w-full sm:w-auto" asChild>
-              <a
-                href={waLink(
-                  `Halo ${site.name},\n\nSaya ingin meminta penawaran resmi untuk paket Corporate / Study Tour / Custom Trip:\n• Nama Instansi / Rombongan:\n• Rencana Tanggal:\n• Perkiraan Jumlah Peserta:\n\nTerima kasih.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle /> Chat Langsung
-              </a>
-            </Button>
           </div>
         </div>
       </Section>

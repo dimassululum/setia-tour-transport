@@ -5,19 +5,22 @@ export function BrandLogo({
   variant = "default",
   className,
 }: {
-  variant?: "default" | "onInk";
+  variant?: "default" | "onInk" | "inverted";
   className?: string;
 }) {
   const onInk = variant === "onInk";
+  const inverted = variant === "inverted";
 
   return (
     <span className={cn("flex min-w-0 items-center gap-2.5", className)}>
       <span
         className={cn(
-          "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-          onInk
-            ? "border border-ink-foreground/20 bg-ink-foreground/10 text-ink-foreground"
-            : "bg-navy text-white",
+          "flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]",
+          inverted
+            ? "bg-white text-[#0F2A44] shadow-xs"
+            : onInk
+              ? "border border-ink-foreground/20 bg-ink-foreground/10 text-ink-foreground"
+              : "bg-navy text-white",
         )}
       >
         <svg
@@ -39,15 +42,23 @@ export function BrandLogo({
         <span
           className={cn(
             "block truncate font-display text-base font-bold",
-            onInk ? "text-ink-foreground" : "text-foreground",
+            inverted
+              ? "text-white"
+              : onInk
+                ? "text-ink-foreground"
+                : "text-foreground",
           )}
         >
           {site.name}
         </span>
         <span
           className={cn(
-            "block truncate text-[11px] font-medium",
-            onInk ? "text-ink-foreground/65" : "text-muted-foreground",
+            "block truncate text-[10.5px] font-medium tracking-wide",
+            inverted
+              ? "text-slate-300"
+              : onInk
+                ? "text-ink-foreground/65"
+                : "text-muted-foreground",
           )}
         >
           {site.legalEntity}

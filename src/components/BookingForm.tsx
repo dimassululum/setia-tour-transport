@@ -173,11 +173,14 @@ Mohon info rekomendasi rute & estimasi biayanya. Terima kasih.`;
                 value={tripPackage}
                 onChange={(e) => setTripPackage(e.target.value)}
               >
-                {tourPackages.map((tour) => (
-                  <option key={tour.slug} value={tour.title}>
-                    {tour.title} ({tour.duration})
-                  </option>
-                ))}
+                {tourPackages.map((tour) => {
+                  const cleanDuration = tour.duration.replace(/\s*\([^)]*\)/g, "").trim();
+                  return (
+                    <option key={tour.slug} value={tour.title}>
+                      {tour.title} — {cleanDuration}
+                    </option>
+                  );
+                })}
                 <option value="Paket Wisata Custom">Paket Wisata Custom</option>
               </select>
             </div>
@@ -368,7 +371,7 @@ Mohon info rekomendasi rute & estimasi biayanya. Terima kasih.`;
         <MessageCircle /> Konsultasi via WhatsApp
       </Button>
       <p className="mt-2.5 text-center text-xs text-muted-foreground">
-        Terhubung langsung ke WhatsApp resmi {site.name} ({site.whatsappDisplay}).
+        Terhubung langsung ke WhatsApp resmi {site.name}.
       </p>
     </form>
   );

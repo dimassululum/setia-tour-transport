@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { CheckCircle2, Clock, ShieldCheck, Sparkles, Tag } from "lucide-react";
+import { CheckCircle2, ChevronRight, Clock, Tag } from "lucide-react";
 
 import { BookingDrawer } from "@/components/BookingDrawer";
 import { Section } from "@/components/blocks";
@@ -51,38 +51,48 @@ function TourNotFound() {
   );
 }
 
+function shortBreadcrumbTitle(title: string) {
+  return title.replace(/^Paket Wisata\s+/i, "");
+}
+
 function TourDetailPage() {
   const { tour } = Route.useLoaderData();
+  const isCustomPricing = tour.price === "Konsultasi WA";
 
   return (
     <>
       <Section tone="sand" className="border-b border-border/70 py-8 sm:py-12">
+        <nav aria-label="Breadcrumb" className="mb-6">
+          <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-muted-foreground sm:text-sm">
+            <li>
+              <Link to="/" className="transition-colors hover:text-foreground">
+                Beranda
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="h-3.5 w-3.5" />
+            </li>
+            <li>
+              <Link to="/paket-wisata-bromo" className="transition-colors hover:text-foreground">
+                Paket Wisata
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="h-3.5 w-3.5" />
+            </li>
+            <li className="font-semibold text-foreground" aria-current="page">
+              {shortBreadcrumbTitle(tour.title)}
+            </li>
+          </ol>
+        </nav>
+
         <div className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-pine-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-pine">
-                {tour.duration}
-              </span>
-              <span className="rounded-md bg-secondary px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-foreground">
-                Private Trip
-              </span>
-            </div>
-            <h1 className="mt-3 text-2xl font-bold leading-tight text-foreground sm:text-4xl">
+            <h1 className="text-2xl font-bold leading-tight text-foreground sm:text-4xl">
               {tour.title}
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
               {tour.summary}
-            </p>
-            <p className="mt-5 font-display text-2xl font-extrabold text-pine sm:text-3xl">
-              {tour.price}{" "}
-              {tour.priceNote && (
-                <span className="text-base font-semibold text-muted-foreground">
-                  {tour.priceNote}
-                </span>
-              )}
-            </p>
-            <p className="mt-1.5 text-xs font-medium text-muted-foreground">
-              Penjemputan fleksibel area Malang, Batu, maupun Surabaya.
             </p>
           </div>
           <img
@@ -159,21 +169,6 @@ function TourDetailPage() {
               </div>
             )}
 
-            <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-soft">
-              <h2 className="text-xl font-bold text-foreground">Detail Program</h2>
-              <ul className="mt-4 grid gap-2.5">
-                {tour.details.map((detail) => (
-                  <li
-                    key={detail}
-                    className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground"
-                  >
-                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
             {tour.itinerary && tour.itinerary.length > 0 && (
               <div>
                 <h2 className="flex items-center gap-2 text-xl font-bold text-foreground">
@@ -192,28 +187,31 @@ function TourDetailPage() {
                 </ol>
               </div>
             )}
-
-            <p className="flex items-start gap-2.5 text-sm text-muted-foreground">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
-              <span>
-                Dikelola resmi oleh {site.legalEntity} (No. Izin Wisata {site.licenseNumber}). Rute
-                dan pilihan hotel dapat disesuaikan permintaan rombongan.
-              </span>
-            </p>
           </div>
 
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-soft">
+            <div
+              data-hide-fab="true"
+              className="rounded-3xl border border-border/80 bg-card p-6 shadow-soft"
+            >
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Estimasi Harga
               </p>
-              <p className="mt-1 font-display text-2xl font-extrabold text-foreground">
-                {tour.price}
-                {tour.priceNote ? ` ${tour.priceNote}` : ""}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Durasi {tour.duration} &middot; Private Trip
-              </p>
+              {isCustomPricing ? (
+                <p className="mt-1.5 font-display text-lg font-bold leading-snug text-foreground">
+                  Menyesuaikan jumlah peserta
+                </p>
+              ) : (
+                <p className="mt-1 font-display text-2xl font-extrabold text-foreground">
+                  {tour.price}
+                  {tour.priceNote && (
+                    <span className="text-base font-semibold text-muted-foreground">
+                      {" "}
+                      {tour.priceNote}
+                    </span>
+                  )}
+                </p>
+              )}
               <div className="mt-5">
                 <BookingDrawer
                   defaultService="wisata"
@@ -224,9 +222,6 @@ function TourDetailPage() {
                   triggerLabel="Pesan & Tanya via WhatsApp"
                 />
               </div>
-              <Button variant="outline" className="mt-3 w-full" asChild>
-                <Link to="/paket-wisata-bromo">Kembali ke Katalog Paket</Link>
-              </Button>
             </div>
           </div>
         </div>

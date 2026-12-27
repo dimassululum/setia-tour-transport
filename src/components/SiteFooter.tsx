@@ -57,12 +57,7 @@ export function SiteFooter() {
             </li>
             <li>
               <Link to="/tentang-kami" className="transition-colors hover:text-ink-foreground">
-                Tentang Kami
-              </Link>
-            </li>
-            <li>
-              <Link to="/kontak" className="transition-colors hover:text-ink-foreground">
-                Kontak
+                Tentang Kami &amp; Kontak
               </Link>
             </li>
           </ul>

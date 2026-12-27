@@ -16,7 +16,35 @@ export const site = {
   addressDistrict: "Sengkaling, Kab. Malang",
   instagram: "https://instagram.com/setiatransport",
   instagramHandle: "@setiatransport",
-  operational: "Konsultasi setiap hari via WhatsApp & telepon kantor",
+  googleMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Setia+Transport+Jl+Melati+III+No+2+Sengkaling+Malang",
+  googleMapsEmbedUrl:
+    "https://maps.google.com/maps?q=Setia+Transport+Jl+Melati+III+No+2+Sengkaling+Malang&t=&z=16&ie=UTF8&iwloc=&output=embed",
+  googleRating: {
+    score: "4.6",
+    count: 49,
+  },
+  testimonials: [
+    {
+      quote:
+        "Pelayanan ramah dan fast response sejak konsultasi. Armada bersih, nyaman, dan driver sangat menguasai jalur Bromo–Batu.",
+      author: "Tamu Private Trip",
+      context: "Bromo – Batu",
+    },
+    {
+      quote:
+        "Liburan keluarga ke Malang dan Batu jadi tenang. Jadwal fleksibel, penjemputan tepat waktu, dan rincian biaya sesuai kesepakatan awal.",
+      author: "Tamu Wisata Keluarga",
+      context: "Batu – Malang 2H1M",
+    },
+    {
+      quote:
+        "Andalan untuk rombongan kantor dan instansi. Bus pariwisata terawat, kru sopan, dan dokumen penawaran PT rapi.",
+      author: "Koordinator Rombongan",
+      context: "Corporate Gathering",
+    },
+  ],
+  operational: "Setiap hari · Respon cepat via WhatsApp",
   clients: [
     "PT. Pertamina",
     "PT. Indofood",

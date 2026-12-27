@@ -29,11 +29,7 @@ export const Route = createFileRoute("/blog/")({
 function BlogIndex() {
   return (
     <>
-      <PageHero
-        eyebrow="Blog & Tips"
-        title={`Panduan perjalanan dari ${site.name}`}
-        desc="Artikel praktis seputar wisata Bromo, itinerary Batu–Malang, dan pilihan armada wisata untuk keluarga maupun rombongan."
-      />
+      <PageHero eyebrow="Blog & Tips" title={`Panduan perjalanan dari ${site.name}`} />
       <Section>
         <div className="grid gap-5 md:grid-cols-3">
           {posts.map((post) => (
