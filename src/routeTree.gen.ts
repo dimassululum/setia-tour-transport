@@ -15,7 +15,6 @@ import { Route as KontakRouteImport } from './routes/kontak'
 import { Route as PaketWisataBromoRouteImport } from './routes/paket-wisata-bromo'
 import { Route as SewaMobilMalangRouteImport } from './routes/sewa-mobil-malang'
 import { Route as TentangKamiRouteImport } from './routes/tentang-kami'
-import { Route as TravelMalangJuandaRouteImport } from './routes/travel-malang-juanda'
 import { Route as AdminPaketWisataRouteImport } from './routes/admin.paket-wisata'
 import { Route as AdminPengaturanRouteImport } from './routes/admin.pengaturan'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -52,11 +51,6 @@ const SewaMobilMalangRoute = SewaMobilMalangRouteImport.update({
 const TentangKamiRoute = TentangKamiRouteImport.update({
   id: '/tentang-kami',
   path: '/tentang-kami',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TravelMalangJuandaRoute = TravelMalangJuandaRouteImport.update({
-  id: '/travel-malang-juanda',
-  path: '/travel-malang-juanda',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminPaketWisataRoute = AdminPaketWisataRouteImport.update({
@@ -102,7 +96,6 @@ export interface FileRoutesByFullPath {
   '/paket-wisata-bromo': typeof PaketWisataBromoRouteWithChildren
   '/sewa-mobil-malang': typeof SewaMobilMalangRoute
   '/tentang-kami': typeof TentangKamiRoute
-  '/travel-malang-juanda': typeof TravelMalangJuandaRoute
   '/admin/paket-wisata': typeof AdminPaketWisataRouteWithChildren
   '/admin/pengaturan': typeof AdminPengaturanRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -118,7 +111,6 @@ export interface FileRoutesByTo {
   '/paket-wisata-bromo': typeof PaketWisataBromoRouteWithChildren
   '/sewa-mobil-malang': typeof SewaMobilMalangRoute
   '/tentang-kami': typeof TentangKamiRoute
-  '/travel-malang-juanda': typeof TravelMalangJuandaRoute
   '/admin/paket-wisata': typeof AdminPaketWisataRouteWithChildren
   '/admin/pengaturan': typeof AdminPengaturanRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -135,7 +127,6 @@ export interface FileRoutesById {
   '/paket-wisata-bromo': typeof PaketWisataBromoRouteWithChildren
   '/sewa-mobil-malang': typeof SewaMobilMalangRoute
   '/tentang-kami': typeof TentangKamiRoute
-  '/travel-malang-juanda': typeof TravelMalangJuandaRoute
   '/admin/paket-wisata': typeof AdminPaketWisataRouteWithChildren
   '/admin/pengaturan': typeof AdminPengaturanRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -153,7 +144,6 @@ export interface FileRouteTypes {
     | '/paket-wisata-bromo'
     | '/sewa-mobil-malang'
     | '/tentang-kami'
-    | '/travel-malang-juanda'
     | '/admin/paket-wisata'
     | '/admin/pengaturan'
     | '/blog/$slug'
@@ -169,7 +159,6 @@ export interface FileRouteTypes {
     | '/paket-wisata-bromo'
     | '/sewa-mobil-malang'
     | '/tentang-kami'
-    | '/travel-malang-juanda'
     | '/admin/paket-wisata'
     | '/admin/pengaturan'
     | '/blog/$slug'
@@ -185,7 +174,6 @@ export interface FileRouteTypes {
     | '/paket-wisata-bromo'
     | '/sewa-mobil-malang'
     | '/tentang-kami'
-    | '/travel-malang-juanda'
     | '/admin/paket-wisata'
     | '/admin/pengaturan'
     | '/blog/$slug'
@@ -202,7 +190,6 @@ export interface RootRouteChildren {
   PaketWisataBromoRoute: typeof PaketWisataBromoRouteWithChildren
   SewaMobilMalangRoute: typeof SewaMobilMalangRoute
   TentangKamiRoute: typeof TentangKamiRoute
-  TravelMalangJuandaRoute: typeof TravelMalangJuandaRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
 }
@@ -249,13 +236,6 @@ declare module '@tanstack/react-router' {
       path: '/tentang-kami'
       fullPath: '/tentang-kami'
       preLoaderRoute: typeof TentangKamiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/travel-malang-juanda': {
-      id: '/travel-malang-juanda'
-      path: '/travel-malang-juanda'
-      fullPath: '/travel-malang-juanda'
-      preLoaderRoute: typeof TravelMalangJuandaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/paket-wisata': {
@@ -353,7 +333,6 @@ const rootRouteChildren: RootRouteChildren = {
   PaketWisataBromoRoute: PaketWisataBromoRouteWithChildren,
   SewaMobilMalangRoute: SewaMobilMalangRoute,
   TentangKamiRoute: TentangKamiRoute,
-  TravelMalangJuandaRoute: TravelMalangJuandaRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
 }

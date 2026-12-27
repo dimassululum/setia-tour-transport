@@ -16,6 +16,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Toaster } from "@/components/ui/sonner";
+import { site } from "@/lib/site";
 import {
   defaultSiteTheme,
   getSavedSiteTheme,
@@ -31,17 +32,17 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">
-          Page not found
+          Halaman tidak ditemukan
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          Halaman yang Anda cari tidak tersedia atau telah dipindahkan.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Kembali ke Beranda
           </Link>
         </div>
       </div>
@@ -60,11 +61,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Halaman gagal dimuat
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back
-          home.
+          Terjadi kendala saat menampilkan halaman. Silakan coba muat ulang atau kembali ke beranda.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -74,13 +74,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Coba lagi
           </button>
           <a
             href={import.meta.env.BASE_URL}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Ke Beranda
           </a>
         </div>
       </div>
@@ -94,13 +94,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: "ABM Trans — Travel & Sewa Mobil Malang" },
+        {
+          title:
+            "Setia Tour & Transport Malang — Paket Wisata Bromo, Malang, Batu & Sewa Armada",
+        },
         {
           name: "description",
           content:
-            "ABM Trans: travel Malang - Juanda, sewa mobil & Hiace, paket wisata Bromo. Door to door, unit tahun muda, pasti berangkat.",
+            "Paket private trip keluarga, corporate gathering, hingga sewa armada berbadan hukum resmi PT. SAM JAYA MAKMUR di Malang Raya.",
         },
-        { name: "author", content: "ABM Trans" },
+        { name: "author", content: `${site.name} — ${site.legalEntity}` },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
@@ -111,8 +114,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         {
           rel: "icon",
-          href: `${import.meta.env.BASE_URL}favicon.ico`,
-          type: "image/x-icon",
+          href: `${import.meta.env.BASE_URL}favicon.svg`,
+          type: "image/svg+xml",
         },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         {
@@ -135,7 +138,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="id">
+    <html lang="id" className="scroll-smooth">
       <head>
         <HeadContent />
       </head>
@@ -187,6 +190,13 @@ function PublicSiteShell() {
       window.removeEventListener("storage", handleStorage);
     };
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset["siteTheme"] = theme;
+    return () => {
+      delete document.documentElement.dataset["siteTheme"];
+    };
+  }, [theme]);
 
   return (
     <div

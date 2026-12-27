@@ -6,8 +6,8 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const pagesBasePath = process.env.PAGES_BASE_PATH || "/tour-and-travel/";
+const isGitHubPages = process.env["GITHUB_PAGES"] === "true";
+const pagesBasePath = process.env["PAGES_BASE_PATH"] || "/setia-tour-transport/";
 
 export default defineConfig({
   ...(isGitHubPages
@@ -25,10 +25,14 @@ export default defineConfig({
     ...(isGitHubPages
       ? {
           pages: [
-            { path: "/admin/paket-wisata/bromo" },
-            { path: "/admin/paket-wisata/eksplor-wisata-malang" },
-            { path: "/admin/paket-wisata/pantai-sine" },
-            { path: "/admin/paket-wisata/custom-trip" },
+            { path: "/admin/paket-wisata/bromo-midnight" },
+            { path: "/admin/paket-wisata/batu-fullday" },
+            { path: "/admin/paket-wisata/bromo-2h1m" },
+            { path: "/admin/paket-wisata/batu-2h1m" },
+            { path: "/admin/paket-wisata/bromo-3h2m" },
+            { path: "/admin/paket-wisata/batu-pantai-4h3m" },
+            { path: "/admin/paket-wisata/batu-3h2m" },
+            { path: "/admin/paket-wisata/bromo-4h3m" },
           ],
           prerender: {
             enabled: true,

@@ -11,35 +11,43 @@ import {
 } from "@/components/ui/drawer";
 
 export function BookingDrawer({
-  defaultService,
+  defaultService = "wisata",
+  defaultPackage,
+  defaultUnit,
   lockService = true,
   title,
   subtitle,
-  triggerLabel = "Tanya / Pesan Sekarang",
-  triggerVariant = "whatsapp",
+  triggerLabel = "Konsultasi via WhatsApp",
+  triggerVariant = "hero",
+  triggerSize = "xl",
   triggerClassName,
 }: {
-  defaultService: ServiceType;
+  defaultService?: ServiceType;
+  defaultPackage?: string;
+  defaultUnit?: string;
   lockService?: boolean;
   title: string;
   subtitle?: string;
   triggerLabel?: string;
   triggerVariant?: ButtonProps["variant"];
+  triggerSize?: ButtonProps["size"];
   triggerClassName?: string;
 }) {
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <Button variant={triggerVariant} size="xl" className={triggerClassName ?? "w-full"}>
+        <Button variant={triggerVariant} size={triggerSize} className={triggerClassName ?? "w-full"}>
           <MessageCircle /> {triggerLabel}
         </Button>
       </DrawerTrigger>
-      <DrawerContent className="max-h-[92vh] overflow-y-auto">
+      <DrawerContent data-site-theme="setia" className="max-h-[92vh] overflow-y-auto">
         <DrawerTitle className="sr-only">{title}</DrawerTitle>
         {subtitle && <DrawerDescription className="sr-only">{subtitle}</DrawerDescription>}
         <div className="px-4 pb-6">
           <BookingForm
             defaultService={defaultService}
+            defaultPackage={defaultPackage}
+            defaultUnit={defaultUnit}
             lockService={lockService}
             title={title}
             subtitle={subtitle}

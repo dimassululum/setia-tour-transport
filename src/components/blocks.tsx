@@ -58,11 +58,13 @@ export function PageHero({
 }) {
   return (
     <section className="border-b border-border/70 bg-sand/60 py-8 sm:py-10">
-      <div className="container-page max-w-2xl">
-        <span className="eyebrow">{eyebrow}</span>
-        <h1 className="mt-2 text-2xl font-bold leading-tight sm:text-4xl">{title}</h1>
-        {desc && <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">{desc}</p>}
-        {children && <div className="mt-4 flex flex-wrap gap-3">{children}</div>}
+      <div className="container-page">
+        <div className="max-w-2xl">
+          <span className="eyebrow">{eyebrow}</span>
+          <h1 className="mt-2 text-2xl font-bold leading-tight sm:text-4xl">{title}</h1>
+          {desc && <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">{desc}</p>}
+        </div>
+        {children && <div className="mt-5 flex flex-wrap gap-3">{children}</div>}
       </div>
     </section>
   );

@@ -1,5 +1,10 @@
 export type SiteThemeId =
-  "sunrise" | "ocean" | "forest" | "burgundy" | "indigo";
+  | "setia"
+  | "sunrise"
+  | "ocean"
+  | "forest"
+  | "burgundy"
+  | "indigo";
 
 export type SiteTheme = {
   id: SiteThemeId;
@@ -8,14 +13,20 @@ export type SiteTheme = {
   colors: string;
 };
 
-export const defaultSiteTheme: SiteThemeId = "sunrise";
-export const siteThemeStorageKey = "abm-site-theme";
-export const siteThemeChangeEvent = "abm-site-theme-change";
+export const defaultSiteTheme: SiteThemeId = "setia";
+export const siteThemeStorageKey = "setia-site-theme";
+export const siteThemeChangeEvent = "setia-site-theme-change";
 
 export const siteThemes: SiteTheme[] = [
   {
+    id: "setia",
+    name: "Setia Navy & Amber",
+    description: "Resmi, hangat, dan terpercaya",
+    colors: "Navy · Amber · Pine",
+  },
+  {
     id: "sunrise",
-    name: "Sunrise ABM",
+    name: "Sunrise Warm",
     description: "Hangat dan energik",
     colors: "Oranye · Ink · Sand",
   },

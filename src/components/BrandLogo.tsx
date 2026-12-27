@@ -1,0 +1,58 @@
+import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+export function BrandLogo({
+  variant = "default",
+  className,
+}: {
+  variant?: "default" | "onInk";
+  className?: string;
+}) {
+  const onInk = variant === "onInk";
+
+  return (
+    <span className={cn("flex min-w-0 items-center gap-2.5", className)}>
+      <span
+        className={cn(
+          "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
+          onInk
+            ? "border border-ink-foreground/20 bg-ink-foreground/10 text-ink-foreground"
+            : "bg-navy text-white",
+        )}
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 17l6-10 4 6 3-4 5 8" />
+          <path d="M3 20h18" />
+        </svg>
+      </span>
+      <span className="min-w-0 leading-tight">
+        <span
+          className={cn(
+            "block truncate font-display text-base font-bold",
+            onInk ? "text-ink-foreground" : "text-foreground",
+          )}
+        >
+          {site.name}
+        </span>
+        <span
+          className={cn(
+            "block truncate text-[11px] font-medium",
+            onInk ? "text-ink-foreground/65" : "text-muted-foreground",
+          )}
+        >
+          {site.legalEntity}
+        </span>
+      </span>
+    </span>
+  );
+}

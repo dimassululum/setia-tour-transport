@@ -1,13 +1,15 @@
-import hiace from "@/assets/fleet-hiace.jpg";
-import innova from "@/assets/fleet-innova.jpg";
-import avanza from "@/assets/fleet-avanza.jpg";
+import imgMpv from "@/assets/setia-armada-mpv-batu.jpg";
+import imgMinibus from "@/assets/setia-armada-minibus.jpg";
+import imgBus from "@/assets/setia-armada-bus.jpg";
 
 export type Vehicle = {
   slug: string;
   name: string;
+  badge: string;
   image: string;
+  imageAlt: string;
   seats: string;
-  transmission: string;
+  serviceMode: string;
   facilities: string[];
   bestFor: string;
   note: string;
@@ -15,86 +17,62 @@ export type Vehicle = {
 
 export const fleet: Vehicle[] = [
   {
-    slug: "hiace-premio",
-    name: "Toyota Hiace Premio",
-    image: hiace,
-    seats: "14 penumpang + driver",
-    transmission: "Manual",
-    facilities: ["AC double blower", "Reclining seat", "Captain seat depan", "Bagasi luas"],
-    bestFor: "Rombongan besar, ziarah, tour Jawa - Bali",
-    note: "Unit tahun muda, kabin tinggi & lega",
+    slug: "mobil-keluarga-mpv",
+    name: "Mobil Keluarga / MPV",
+    badge: "2–6 Penumpang",
+    image: imgMpv,
+    imageAlt: "Perjalanan wisata dengan mobil keluarga di dataran tinggi Batu Malang",
+    seats: "2–6 penumpang + sopir",
+    serviceMode: "Termasuk Sopir Lokal",
+    facilities: ["AC dingin", "Kabin bersih & nyaman", "Bagasi keluarga", "Dalam & luar kota"],
+    bestFor: "Private trip keluarga, kunjungan bisnis, dan antar-jemput bandara atau stasiun",
+    note: "Cocok untuk private trip keluarga, kunjungan bisnis, dan antar-jemput bandara atau stasiun.",
   },
   {
-    slug: "hiace-commuter",
-    name: "Toyota Hiace Commuter",
-    image: hiace,
-    seats: "15 penumpang + driver",
-    transmission: "Manual",
-    facilities: ["AC dingin", "Audio system", "Bagasi belakang", "Charger"],
-    bestFor: "Study tour, gathering kantor, komunitas",
-    note: "Pilihan paling efisien untuk rombongan",
+    slug: "minibus-hiace-elf",
+    name: "Minibus (Hiace / Elf)",
+    badge: "Rombongan Kecil–Menengah",
+    image: imgMinibus,
+    imageAlt: "Armada minibus pariwisata di jalur pegunungan Malang",
+    seats: "Rombongan kecil–menengah + sopir",
+    serviceMode: "Termasuk Sopir & Kru",
+    facilities: ["Kabin lega", "AC dingin merata", "Kursi nyaman jarak jauh", "Bagasi luas"],
+    bestFor: "Liburan keluarga besar, komunitas, atau agenda tim kantor",
+    note: "Kabin lega dan AC dingin untuk liburan keluarga besar, komunitas, atau agenda tim kantor.",
   },
   {
-    slug: "innova-reborn",
-    name: "Toyota Innova Reborn",
-    image: innova,
-    seats: "6 - 7 penumpang",
-    transmission: "Manual / Matic",
-    facilities: ["AC double blower", "Kabin senyap", "Bagasi cukup", "USB charger"],
-    bestFor: "Keluarga, perjalanan bisnis, antar bandara",
-    note: "Paling nyaman untuk jarak jauh",
-  },
-  {
-    slug: "avanza-xenia",
-    name: "Avanza / Xenia",
-    image: avanza,
-    seats: "6 - 7 penumpang",
-    transmission: "Manual / Matic",
-    facilities: ["AC double blower", "Audio system", "Bagasi standar"],
-    bestFor: "Keliling Malang, Batu, Bromo",
-    note: "Favorit untuk sewa harian",
-  },
-  {
-    slug: "brio-matic",
-    name: "Honda Brio Matic",
-    image: avanza,
-    seats: "4 penumpang",
-    transmission: "Matic",
-    facilities: ["AC dingin", "Matic ringan", "Hemat BBM"],
-    bestFor: "Pasangan, solo traveler, dalam kota",
-    note: "Cocok untuk lepas kunci dalam kota",
-  },
-  {
-    slug: "sigra",
-    name: "Daihatsu Sigra",
-    image: avanza,
-    seats: "6 penumpang",
-    transmission: "Manual / Matic",
-    facilities: ["AC dingin", "Hemat BBM", "Mudah parkir"],
-    bestFor: "Kebutuhan harian ekonomis",
-    note: "Paket sewa paling terjangkau",
+    slug: "bus-pariwisata",
+    name: "Bus Pariwisata",
+    badge: "Rombongan Besar",
+    image: imgBus,
+    imageAlt: "Bus pariwisata modern Setia Tour & Transport di Batu Malang",
+    seats: "Medium & Big Bus + kru",
+    serviceMode: "Termasuk Sopir & Kru",
+    facilities: ["Medium & Big Bus", "AC & audio kabin", "Bagasi bawah luas", "Administrasi resmi PT"],
+    bestFor: "Corporate gathering, kunjungan dinas, dan study tour sekolah",
+    note: "Medium & Big Bus andalan untuk corporate gathering, kunjungan dinas, dan study tour sekolah.",
   },
 ];
 
-export const rentalPackages = [
+export const fleetServiceHighlights = [
   {
-    title: "Paket Harian",
-    duration: "12 jam / hari",
-    desc: "Ideal untuk keliling Malang, Batu, atau antar-jemput bandara.",
+    title: "Private Trip & Keluarga",
+    duration: "Fleksibel harian / multi-hari",
+    desc: "Armada eksklusif untuk wisata Bromo, Malang, dan Batu tanpa digabung peserta lain.",
   },
   {
-    title: "Paket 3 Hari",
-    duration: "3 hari pemakaian",
-    desc: "Cocok untuk wisata Malang - Bromo - Batu dengan jadwal santai.",
+    title: "Antar-Jemput Bandara & Stasiun",
+    duration: "Malang · Batu · Surabaya",
+    desc: "Penjemputan tepat waktu dari Stasiun Malang, Bandara Abd. Saleh, maupun Juanda Surabaya.",
   },
   {
-    title: "Paket 5 Hari",
-    duration: "5 hari pemakaian",
-    desc: "Banyak dipakai untuk ziarah Wali & keliling Jawa Timur.",
+    title: "Corporate & Kunjungan Dinas",
+    duration: "Dukungan penawaran resmi PT",
+    desc: "Cocok untuk agenda kantor, instansi pemerintahan, dan tamu VIP di bawah PT. SAM JAYA MAKMUR.",
   },
   {
-    title: "Paket 9 Hari",
-    duration: "9 hari pemakaian",
-    desc: "Perjalanan panjang Jawa - Bali, ziarah Wali 5 / Wali 9.",
+    title: "Study Tour & Luar Kota",
+    duration: "Dalam & luar Kota Malang",
+    desc: "Minibus hingga Bus Pariwisata lengkap dengan sopir dan kru lokal berpengalaman.",
   },
-];
+] as const;

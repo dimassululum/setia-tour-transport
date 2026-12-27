@@ -2,20 +2,22 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PageHero, Section } from "@/components/blocks";
 import { posts, formatDate } from "@/data/blog";
+import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Blog & Tips Perjalanan Malang — ABM Trans" },
+      { title: `Blog & Tips Perjalanan Malang — ${site.name}` },
       {
         name: "description",
         content:
-          "Tips wisata Bromo, panduan travel Malang - Juanda, dan info sewa mobil Malang dari tim ABM Trans.",
+          "Tips persiapan sunrise Gunung Bromo, panduan itinerary Batu–Malang, dan cara memilih armada wisata dari tim Setia Tour & Transport.",
       },
-      { property: "og:title", content: "Blog & Tips Perjalanan Malang — ABM Trans" },
+      { property: "og:title", content: `Blog & Tips Perjalanan Malang — ${site.name}` },
       {
         property: "og:description",
-        content: "Artikel panduan perjalanan Bromo, Juanda, dan sewa mobil Malang.",
+        content:
+          "Artikel panduan perjalanan wisata Bromo, Batu, Malang, dan pilihan armada keluarga maupun corporate.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -29,8 +31,8 @@ function BlogIndex() {
     <>
       <PageHero
         eyebrow="Blog & Tips"
-        title="Panduan perjalanan dari ABM Trans"
-        desc="Artikel praktis seputar wisata Bromo, travel Malang - Juanda, dan pilihan armada sewa mobil di Malang."
+        title={`Panduan perjalanan dari ${site.name}`}
+        desc="Artikel praktis seputar wisata Bromo, itinerary Batu–Malang, dan pilihan armada wisata untuk keluarga maupun rombongan."
       />
       <Section>
         <div className="grid gap-5 md:grid-cols-3">
@@ -39,7 +41,7 @@ function BlogIndex() {
               key={post.slug}
               to="/blog/$slug"
               params={{ slug: post.slug }}
-              className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift"
+              className="group overflow-hidden rounded-2xl border border-border/80 bg-card shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift"
             >
               <img
                 src={post.image}
@@ -47,11 +49,13 @@ function BlogIndex() {
                 loading="lazy"
                 width={1200}
                 height={800}
-                className="aspect-[16/10] w-full object-cover"
+                className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               />
               <div className="p-6">
                 <span className="eyebrow">{post.category}</span>
-                <h2 className="mt-3 text-lg font-bold leading-snug">{post.title}</h2>
+                <h2 className="mt-3 text-lg font-bold leading-snug text-foreground">
+                  {post.title}
+                </h2>
                 <p className="mt-2 text-sm text-muted-foreground">{post.description}</p>
                 <p className="mt-4 text-xs text-muted-foreground">
                   {formatDate(post.date)} &middot; {post.readingTime}

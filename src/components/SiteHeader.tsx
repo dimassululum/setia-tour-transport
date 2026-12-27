@@ -1,42 +1,35 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 
-import logoAbm from "@/assets/logo-abm.jpg";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { site, waLink } from "@/lib/site";
 
 const nav = [
   { to: "/", label: "Beranda" },
-  { to: "/travel-malang-juanda", label: "Travel Juanda" },
-  { to: "/sewa-mobil-malang", label: "Sewa Mobil" },
   { to: "/paket-wisata-bromo", label: "Paket Wisata" },
-  { to: "/tentang-kami", label: "Tentang Kami" },
+  { to: "/sewa-mobil-malang", label: "Armada" },
   { to: "/blog", label: "Blog" },
+  { to: "/tentang-kami", label: "Tentang Kami" },
   { to: "/kontak", label: "Kontak" },
 ] as const;
+
+const defaultWaMessage =
+  `Halo ${site.name},\n\nSaya ingin konsultasi mengenai rencana perjalanan wisata di Malang / Batu / Bromo.\n\nTerima kasih.`;
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur">
       <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3">
-        <Link to="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
-          <img
-            src={logoAbm}
-            alt="Logo ABM Trans"
-            width={80}
-            height={80}
-            className="h-10 w-10 shrink-0 rounded-xl bg-black object-cover"
-          />
-          <span className="block min-w-0 truncate font-display text-base font-bold leading-tight">
-            {site.name}
-          </span>
+        <Link to="/" className="min-w-0" onClick={() => setOpen(false)}>
+          <BrandLogo />
         </Link>
 
         <div className="flex items-center gap-2">
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigasi Utama">
             {nav.map((item) => (
               <Link
                 key={item.to}
@@ -51,11 +44,11 @@ export function SiteHeader() {
           </nav>
           <Button variant="hero" size="sm" className="hidden sm:inline-flex" asChild>
             <a
-              href={waLink(`Halo Admin ${site.name}, saya mau cek ketersediaan.`)}
+              href={waLink(defaultWaMessage)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Phone /> Pesan Sekarang
+              <MessageCircle /> WhatsApp
             </a>
           </Button>
           <Button
@@ -71,7 +64,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav className="border-t border-border/70 bg-background lg:hidden">
+        <nav className="border-t border-border/80 bg-background lg:hidden" aria-label="Navigasi Mobile">
           <div className="container-page grid gap-1 py-3">
             {nav.map((item) => (
               <Link
@@ -79,12 +72,24 @@ export function SiteHeader() {
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm text-muted-foreground"
+                className="rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-secondary/60"
                 activeProps={{ className: "bg-secondary text-foreground font-semibold" }}
               >
                 {item.label}
               </Link>
             ))}
+            <div className="mt-2 border-t border-border/70 pt-3 sm:hidden">
+              <Button variant="hero" size="default" className="w-full" asChild>
+                <a
+                  href={waLink(defaultWaMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                >
+                  <MessageCircle /> Konsultasi via WhatsApp
+                </a>
+              </Button>
+            </div>
           </div>
         </nav>
       )}

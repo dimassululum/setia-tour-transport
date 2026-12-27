@@ -5,78 +5,107 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
-import { openWhatsApp } from "@/lib/site";
 import { fleet } from "@/data/fleet";
+import { tourPackages } from "@/data/tours";
+import { openWhatsApp, site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-export type ServiceType = "travel" | "sewa" | "wisata";
+export type ServiceType = "wisata" | "sewa" | "corporate";
 
 const tabs: { id: ServiceType; label: string }[] = [
-  { id: "travel", label: "Travel" },
-  { id: "sewa", label: "Sewa Mobil" },
   { id: "wisata", label: "Paket Wisata" },
+  { id: "sewa", label: "Sewa Armada" },
+  { id: "corporate", label: "Corporate & Custom" },
 ];
 
-const routes = ["Malang - Juanda", "Juanda - Malang", "Travel Jatim (rute lain)"];
-const departureTimes = ["03.00", "06.00", "09.00", "12.00", "15.00", "18.00", "21.00"];
+const routeScopes = [
+  "Dalam Kota Malang / Batu",
+  "Bromo – Malang – Batu",
+  "Luar Kota / Jawa Timur",
+  "Antar-Jemput Bandara / Stasiun",
+];
 
 function selectClass() {
   return "h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
 }
 
 export function BookingForm({
-  defaultService = "travel",
+  defaultService = "wisata",
+  defaultPackage,
+  defaultUnit,
   lockService = false,
   className,
-  title = "Cek Ketersediaan & Pesan",
-  subtitle,
+  title = "Konsultasi & Cek Ketersediaan",
+  subtitle = "Gratis konsultasi rute & estimasi biaya langsung via WhatsApp.",
 }: {
   defaultService?: ServiceType;
+  defaultPackage?: string | undefined;
+  defaultUnit?: string | undefined;
   lockService?: boolean;
   className?: string;
   title?: string;
-  subtitle?: string;
+  subtitle?: string | undefined;
 }) {
   const [service, setService] = useState<ServiceType>(defaultService);
 
-  // Travel
-  const [route, setRoute] = useState(routes[0]);
-  const [travelDate, setTravelDate] = useState("");
-  const [travelTime, setTravelTime] = useState(departureTimes[1]);
-  const [seats, setSeats] = useState("2");
-  const [pickup, setPickup] = useState("");
+  // Paket Wisata
+  const [guestName, setGuestName] = useState("");
+  const [tripPackage, setTripPackage] = useState(
+    defaultPackage ?? tourPackages[0]?.title ?? "Paket Wisata Bromo Midnight",
+  );
+  const [tripDate, setTripDate] = useState("");
+  const [participants, setParticipants] = useState("4");
+  const [tripNotes, setTripNotes] = useState("");
 
-  // Sewa mobil
-  const [unit, setUnit] = useState(fleet[0]?.name ?? "");
+  // Sewa Armada
+  const [renterName, setRenterName] = useState("");
+  const [unit, setUnit] = useState(defaultUnit ?? fleet[0]?.name ?? "Mobil Keluarga / MPV");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
-  const [driverOption, setDriverOption] = useState("Dengan Driver");
-  const [destination, setDestination] = useState("");
+  const [routeScope, setRouteScope] = useState(routeScopes[0]);
+  const [fleetNotes, setFleetNotes] = useState("");
 
-  // Wisata
-  const [tripType, setTripType] = useState("Open Trip Bromo");
-  const [tripDate, setTripDate] = useState("");
-  const [participants, setParticipants] = useState("2");
+  // Corporate & Custom
+  const [orgName, setOrgName] = useState("");
+  const [picName, setPicName] = useState("");
+  const [corpDate, setCorpDate] = useState("");
+  const [corpPax, setCorpPax] = useState("30");
+  const [corpNotes, setCorpNotes] = useState("");
 
   function buildMessage() {
-    if (service === "travel") {
-      return `Halo Admin ABM Trans, saya mau cek ketersediaan Travel:
-- Rute: ${route}
-- Tgl: ${travelDate || "-"} jam ${travelTime}
-- Jumlah: ${seats} Kursi
-- Alamat Jemput: ${pickup || "-"}`;
-    }
     if (service === "sewa") {
-      return `Halo Admin ABM Trans, saya mau cek ketersediaan Sewa Mobil:
-- Unit: ${unit}
-- Tgl Sewa: ${startDate || "-"} s/d ${endDate || "-"}
-- Layanan: ${driverOption}
-- Tujuan: ${destination || "-"}`;
+      return `Halo ${site.name},
+
+Saya ingin cek ketersediaan & estimasi sewa armada:
+• Nama: ${renterName.trim() || "-"}
+• Unit: ${unit} (termasuk sopir & kru)
+• Tanggal: ${startDate || "-"} s/d ${endDate || "-"}
+• Rute / Tujuan: ${routeScope}${fleetNotes.trim() ? `\n• Catatan: ${fleetNotes.trim()}` : ""}
+
+Terima kasih.`;
     }
-    return `Halo Admin ABM Trans, saya mau tanya Paket Wisata:
-- Jenis Paket: ${tripType}
-- Tgl Trip: ${tripDate || "-"}
-- Jumlah Peserta: ${participants} orang`;
+
+    if (service === "corporate") {
+      return `Halo ${site.name},
+
+Saya ingin meminta penawaran resmi (${site.legalEntity}) untuk Corporate / Dinas / Custom Trip:
+• Instansi / Rombongan: ${orgName.trim() || "-"}
+• Nama PIC: ${picName.trim() || "-"}
+• Rencana Tanggal: ${corpDate || "-"}
+• Perkiraan Peserta: ${corpPax} orang${corpNotes.trim() ? `\n• Catatan: ${corpNotes.trim()}` : ""}
+
+Mohon info rekomendasi program & estimasi penawarannya. Terima kasih.`;
+    }
+
+    return `Halo ${site.name},
+
+Saya ingin konsultasi rencana perjalanan wisata:
+• Nama: ${guestName.trim() || "-"}
+• Paket: ${tripPackage}
+• Rencana Tanggal: ${tripDate || "-"}
+• Jumlah Peserta: ${participants} orang${tripNotes.trim() ? `\n• Catatan: ${tripNotes.trim()}` : ""}
+
+Mohon info rekomendasi rute & estimasi biayanya. Terima kasih.`;
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -88,7 +117,7 @@ export function BookingForm({
     <form
       onSubmit={handleSubmit}
       className={cn(
-        "rounded-3xl border border-border/70 bg-card p-5 shadow-lift sm:p-7",
+        "rounded-3xl border border-border/80 bg-card p-5 shadow-lift sm:p-7",
         className,
       )}
     >
@@ -97,7 +126,7 @@ export function BookingForm({
           <CalendarCheck className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <h3 className="text-lg font-bold">{title}</h3>
+          <h3 className="text-lg font-bold text-foreground">{title}</h3>
           {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
         </div>
       </div>
@@ -123,68 +152,69 @@ export function BookingForm({
       )}
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        {service === "travel" && (
+        {service === "wisata" && (
           <>
             <div className="sm:col-span-2">
-              <Label htmlFor="bf-route">Rute</Label>
+              <Label htmlFor="bf-guest-name">Nama Anda</Label>
+              <Input
+                id="bf-guest-name"
+                className="mt-1.5"
+                required
+                placeholder="Contoh: Budi Santoso"
+                value={guestName}
+                onChange={(e) => setGuestName(e.target.value)}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <Label htmlFor="bf-trip">Pilihan paket</Label>
               <select
-                id="bf-route"
+                id="bf-trip"
                 className={cn(selectClass(), "mt-1.5")}
-                value={route}
-                onChange={(e) => setRoute(e.target.value)}
+                value={tripPackage}
+                onChange={(e) => setTripPackage(e.target.value)}
               >
-                {routes.map((r) => (
-                  <option key={r}>{r}</option>
+                {tourPackages.map((tour) => (
+                  <option key={tour.slug} value={tour.title}>
+                    {tour.title} ({tour.duration})
+                  </option>
                 ))}
+                <option value="Paket Wisata Custom">Paket Wisata Custom</option>
               </select>
             </div>
             <div>
-              <Label htmlFor="bf-date">Tanggal keberangkatan</Label>
+              <Label htmlFor="bf-tripdate">Rencana tanggal berangkat</Label>
               <Input
-                id="bf-date"
+                id="bf-tripdate"
                 type="date"
                 className="mt-1.5"
                 required
-                value={travelDate}
-                onChange={(e) => setTravelDate(e.target.value)}
+                value={tripDate}
+                onChange={(e) => setTripDate(e.target.value)}
               />
             </div>
             <div>
-              <Label htmlFor="bf-time">Jam keberangkatan</Label>
-              <select
-                id="bf-time"
-                className={cn(selectClass(), "mt-1.5")}
-                value={travelTime}
-                onChange={(e) => setTravelTime(e.target.value)}
-              >
-                {departureTimes.map((t) => (
-                  <option key={t}>{t}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <Label htmlFor="bf-seats">Jumlah kursi</Label>
+              <Label htmlFor="bf-pax">Perkiraan jumlah peserta</Label>
               <Input
-                id="bf-seats"
+                id="bf-pax"
                 type="number"
                 min={1}
-                max={15}
+                max={200}
                 className="mt-1.5"
                 required
-                value={seats}
-                onChange={(e) => setSeats(e.target.value)}
+                value={participants}
+                onChange={(e) => setParticipants(e.target.value)}
               />
             </div>
             <div className="sm:col-span-2">
-              <Label htmlFor="bf-pickup">Alamat penjemputan</Label>
+              <Label htmlFor="bf-tripnotes">Catatan tambahan (opsional)</Label>
               <Textarea
-                id="bf-pickup"
+                id="bf-tripnotes"
                 rows={2}
                 maxLength={300}
                 className="mt-1.5"
-                placeholder="Contoh: Jl. Soekarno Hatta No. 10, Lowokwaru, Malang"
-                value={pickup}
-                onChange={(e) => setPickup(e.target.value)}
+                placeholder="Contoh: Jemput di Stasiun Malang, ingin ke Bromo & Museum Angkut"
+                value={tripNotes}
+                onChange={(e) => setTripNotes(e.target.value)}
               />
             </div>
           </>
@@ -193,7 +223,18 @@ export function BookingForm({
         {service === "sewa" && (
           <>
             <div className="sm:col-span-2">
-              <Label htmlFor="bf-unit">Pilihan unit</Label>
+              <Label htmlFor="bf-renter-name">Nama Anda</Label>
+              <Input
+                id="bf-renter-name"
+                className="mt-1.5"
+                required
+                placeholder="Contoh: Budi Santoso"
+                value={renterName}
+                onChange={(e) => setRenterName(e.target.value)}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <Label htmlFor="bf-unit">Kategori armada (termasuk sopir &amp; kru)</Label>
               <select
                 id="bf-unit"
                 className={cn(selectClass(), "mt-1.5")}
@@ -201,7 +242,9 @@ export function BookingForm({
                 onChange={(e) => setUnit(e.target.value)}
               >
                 {fleet.map((v) => (
-                  <option key={v.slug}>{v.name}</option>
+                  <option key={v.slug} value={v.name}>
+                    {v.name} — {v.badge}
+                  </option>
                 ))}
               </select>
             </div>
@@ -227,82 +270,106 @@ export function BookingForm({
                 onChange={(e) => setEndDate(e.target.value)}
               />
             </div>
-            <div>
-              <Label htmlFor="bf-driver">Layanan</Label>
+            <div className="sm:col-span-2">
+              <Label htmlFor="bf-route-scope">Area / rute perjalanan</Label>
               <select
-                id="bf-driver"
+                id="bf-route-scope"
                 className={cn(selectClass(), "mt-1.5")}
-                value={driverOption}
-                onChange={(e) => setDriverOption(e.target.value)}
+                value={routeScope}
+                onChange={(e) => setRouteScope(e.target.value)}
               >
-                <option>Dengan Driver</option>
-                <option>Lepas Kunci</option>
-                <option>Paket Lengkap (Driver + BBM)</option>
+                {routeScopes.map((scope) => (
+                  <option key={scope} value={scope}>
+                    {scope}
+                  </option>
+                ))}
               </select>
             </div>
-            <div>
-              <Label htmlFor="bf-dest">Kota tujuan</Label>
-              <Input
-                id="bf-dest"
+            <div className="sm:col-span-2">
+              <Label htmlFor="bf-fleet-notes">Catatan penjemputan / rute (opsional)</Label>
+              <Textarea
+                id="bf-fleet-notes"
+                rows={2}
+                maxLength={300}
                 className="mt-1.5"
-                maxLength={120}
-                placeholder="Contoh: Malang - Bromo - Batu"
-                value={destination}
-                onChange={(e) => setDestination(e.target.value)}
+                placeholder="Contoh: Jemput Bandara Juanda menuju hotel Kota Batu"
+                value={fleetNotes}
+                onChange={(e) => setFleetNotes(e.target.value)}
               />
             </div>
           </>
         )}
 
-        {service === "wisata" && (
+        {service === "corporate" && (
           <>
             <div className="sm:col-span-2">
-              <Label htmlFor="bf-trip">Jenis paket</Label>
-              <select
-                id="bf-trip"
-                className={cn(selectClass(), "mt-1.5")}
-                value={tripType}
-                onChange={(e) => setTripType(e.target.value)}
-              >
-                <option>Open Trip Bromo</option>
-                <option>Private Trip Bromo</option>
-                <option>Open Trip Pantai Sine</option>
-                <option>Eksplor Wisata Malang 2H1M</option>
-                <option>Private Trip Wisata Malang - Batu</option>
-                <option>Custom Trip Jawa Timur</option>
-              </select>
-            </div>
-            <div>
-              <Label htmlFor="bf-tripdate">Tanggal trip</Label>
+              <Label htmlFor="bf-org">Nama instansi / perusahaan / sekolah</Label>
               <Input
-                id="bf-tripdate"
-                type="date"
+                id="bf-org"
                 className="mt-1.5"
                 required
-                value={tripDate}
-                onChange={(e) => setTripDate(e.target.value)}
+                placeholder="Contoh: PT. Maju Bersama / Dinas / SMA"
+                value={orgName}
+                onChange={(e) => setOrgName(e.target.value)}
               />
             </div>
             <div>
-              <Label htmlFor="bf-pax">Jumlah peserta</Label>
+              <Label htmlFor="bf-pic">Nama PIC / penanggung jawab</Label>
               <Input
-                id="bf-pax"
-                type="number"
-                min={1}
-                max={60}
+                id="bf-pic"
                 className="mt-1.5"
                 required
-                value={participants}
-                onChange={(e) => setParticipants(e.target.value)}
+                placeholder="Nama lengkap"
+                value={picName}
+                onChange={(e) => setPicName(e.target.value)}
+              />
+            </div>
+            <div>
+              <Label htmlFor="bf-corp-pax">Perkiraan jumlah peserta</Label>
+              <Input
+                id="bf-corp-pax"
+                type="number"
+                min={1}
+                max={1000}
+                className="mt-1.5"
+                required
+                value={corpPax}
+                onChange={(e) => setCorpPax(e.target.value)}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <Label htmlFor="bf-corp-date">Rencana tanggal kegiatan</Label>
+              <Input
+                id="bf-corp-date"
+                type="date"
+                className="mt-1.5"
+                required
+                value={corpDate}
+                onChange={(e) => setCorpDate(e.target.value)}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <Label htmlFor="bf-corp-notes">Kebutuhan kegiatan (opsional)</Label>
+              <Textarea
+                id="bf-corp-notes"
+                rows={2}
+                maxLength={350}
+                className="mt-1.5"
+                placeholder="Contoh: Gathering 3H2M Bromo–Batu, butuh Bus Pariwisata & surat penawaran resmi PT"
+                value={corpNotes}
+                onChange={(e) => setCorpNotes(e.target.value)}
               />
             </div>
           </>
         )}
       </div>
 
-      <Button type="submit" variant="whatsapp" size="xl" className="mt-6 w-full">
-        <MessageCircle /> Cek Ketersediaan via WhatsApp
+      <Button type="submit" variant="hero" size="xl" className="mt-6 w-full">
+        <MessageCircle /> Konsultasi via WhatsApp
       </Button>
+      <p className="mt-2.5 text-center text-xs text-muted-foreground">
+        Terhubung langsung ke WhatsApp resmi {site.name} ({site.whatsappDisplay}).
+      </p>
     </form>
   );
 }
