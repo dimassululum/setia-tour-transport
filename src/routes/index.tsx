@@ -230,13 +230,13 @@ function Home() {
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           <Link
             to="/paket-wisata-bromo"
-            className="group rounded-2xl border border-white/15 bg-white/[0.06] p-6 transition-all hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.1]"
+            className="group rounded-2xl border border-white/10 bg-white p-6 shadow-lift transition-all hover:-translate-y-1"
           >
-            <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-white/12 text-amber-300">
+            <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-pine-soft text-pine">
               <Compass className="h-5 w-5" />
             </span>
-            <h3 className="mt-5 text-xl font-bold text-white">Private Trip</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            <h3 className="mt-5 text-xl font-bold text-[#0F2A44]">Private Trip</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Liburan keluarga &amp; pasangan ke Bromo, Malang, dan Batu tanpa digabung peserta lain.
             </p>
           </Link>
@@ -244,26 +244,26 @@ function Home() {
           <Link
             to="/paket-wisata-bromo"
             search={{ kategori: "corporate" }}
-            className="group rounded-2xl border border-white/15 bg-white/[0.06] p-6 transition-all hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.1]"
+            className="group rounded-2xl border border-white/10 bg-white p-6 shadow-lift transition-all hover:-translate-y-1"
           >
-            <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-white/12 text-amber-300">
+            <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-slate-100 text-[#0F2A44]">
               <Building2 className="h-5 w-5" />
             </span>
-            <h3 className="mt-5 text-xl font-bold text-white">Corporate &amp; Dinas</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            <h3 className="mt-5 text-xl font-bold text-[#0F2A44]">Corporate &amp; Dinas</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Gathering perusahaan, kunjungan kerja, dan study tour dengan penawaran resmi PT.
             </p>
           </Link>
 
           <Link
             to="/sewa-mobil-malang"
-            className="group rounded-2xl border border-white/15 bg-white/[0.06] p-6 transition-all hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.1]"
+            className="group rounded-2xl border border-white/10 bg-white p-6 shadow-lift transition-all hover:-translate-y-1"
           >
-            <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-white/12 text-amber-300">
+            <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-slate-100 text-[#0F2A44]">
               <BusFront className="h-5 w-5" />
             </span>
-            <h3 className="mt-5 text-xl font-bold text-white">Sewa Armada</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            <h3 className="mt-5 text-xl font-bold text-[#0F2A44]">Sewa Armada</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Mobil keluarga, Hiace/Elf, hingga Bus Pariwisata lengkap dengan sopir dan kru.
             </p>
           </Link>

@@ -13,10 +13,18 @@ import {
 } from "@/components/ui/sheet";
 import { site, waLink } from "@/lib/site";
 
-const nav = [
+const desktopNav = [
   { to: "/", label: "Beranda" },
   { to: "/paket-wisata-bromo", label: "Paket Wisata" },
   { to: "/sewa-mobil-malang", label: "Armada" },
+  { to: "/tentang-kami", label: "Tentang & Kontak" },
+] as const;
+
+const mobileNav = [
+  { to: "/", label: "Beranda" },
+  { to: "/paket-wisata-bromo", label: "Paket Wisata" },
+  { to: "/sewa-mobil-malang", label: "Armada" },
+  { to: "/blog", label: "Blog" },
   { to: "/tentang-kami", label: "Tentang & Kontak" },
 ] as const;
 
@@ -34,7 +42,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Navigasi Utama">
-          {nav.map((item) => (
+          {desktopNav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
@@ -89,7 +97,7 @@ export function SiteHeader() {
                 aria-label="Navigasi Mobile"
                 className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-5"
               >
-                {nav.map((item) => (
+                {mobileNav.map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
