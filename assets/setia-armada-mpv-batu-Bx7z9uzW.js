@@ -1,0 +1,1 @@
+var e=`/setia-tour-transport/assets/setia-bromo-sunrise-ZjEjphI6.jpg`,t=`/setia-tour-transport/assets/setia-armada-mpv-batu-ejuPQBA7.jpg`;export{e as n,t};

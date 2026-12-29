@@ -1,0 +1,1 @@
+var e=`/setia-tour-transport/assets/logo-abm-fmY5cTmx.jpg`;export{e as t};

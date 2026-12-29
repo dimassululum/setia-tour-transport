@@ -1,0 +1,1 @@
+import{r as e}from"./utils-zSVNb0Z9.js";import{t}from"./TourPackageForm-B4rUPv8B.js";import{t as n}from"./index-BvQ2Powj.js";var r=e();function i(){let{tour:e}=n.useLoaderData();return(0,r.jsx)(t,{tour:e})}export{i as component};
