@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Building2,
   BusFront,
+  Check,
   Compass,
   MessageCircle,
   Star,
@@ -149,39 +150,37 @@ function Home() {
                 resmi di Malang Raya.
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-7 sm:gap-3">
+              <div className="mt-5 flex flex-nowrap items-center gap-3 sm:mt-7">
                 <a
                   href="#konsultasi"
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#D96B16] px-3.5 text-[11.5px] font-semibold text-white shadow-sm transition-colors hover:bg-[#C25B0E] sm:h-12 sm:gap-2 sm:px-6 sm:text-sm"
+                  className="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D96B16] px-5 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-[#C25B0E] sm:h-12 sm:px-6 sm:text-sm"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                  <span>Konsultasi via WhatsApp</span>
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  <span>Chat WhatsApp</span>
                 </a>
                 <Link
                   to="/paket-wisata-bromo"
-                  className="inline-flex h-9 items-center justify-center gap-1 rounded-full border border-[#0F2A44]/40 bg-transparent px-3.5 text-[11.5px] font-semibold text-[#0F2A44] transition-colors hover:border-[#0F2A44] hover:bg-[#0F2A44]/5 sm:h-12 sm:gap-2 sm:px-6 sm:text-sm"
+                  className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#0F2A44]/40 bg-transparent px-5 text-[13px] font-semibold text-[#0F2A44] transition-colors hover:border-[#0F2A44] hover:bg-[#0F2A44]/5 sm:h-12 sm:gap-2 sm:px-6 sm:text-sm"
                 >
-                  <span>Lihat Paket Wisata</span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                  <span>Lihat Paket</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
               </div>
 
-              <dl className="mt-5 grid grid-cols-3 gap-2.5 rounded-[14px] border border-slate-200/80 bg-white/80 p-3 sm:mt-10 sm:gap-6 sm:rounded-none sm:border-0 sm:border-t sm:border-slate-300/80 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-6">
-                {[
-                  ["Pengalaman", site.experience],
-                  ["Badan Hukum", site.legalEntity],
-                  ["Izin Wisata Resmi", `No. ${site.licenseNumber}`],
-                ].map(([label, value]) => (
-                  <div key={label} className="min-w-0">
-                    <dt className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-500 sm:text-[11px]">
-                      {label}
-                    </dt>
-                    <dd className="mt-1 break-words font-display text-[11px] font-bold leading-snug text-[#0F2A44] sm:text-sm">
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="mt-5 inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3.5 py-2 text-[11.5px] font-medium text-[#0F2A44] shadow-xs sm:mt-7 sm:px-4 sm:text-[13px]">
+                <Check
+                  className="h-3.5 w-3.5 shrink-0 text-pine"
+                  strokeWidth={2.5}
+                  aria-hidden="true"
+                />
+                <span className="whitespace-nowrap">
+                  PT. Sam Jaya Makmur{" "}
+                  <span aria-hidden="true" className="mx-1 text-slate-400">
+                    &bull;
+                  </span>{" "}
+                  {site.experience}
+                </span>
+              </div>
             </div>
 
             <div className="lg:col-span-6">

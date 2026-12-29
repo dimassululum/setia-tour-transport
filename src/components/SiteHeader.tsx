@@ -36,9 +36,13 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0F2A44] text-white">
-      <div className="container-page flex items-center justify-between gap-4 py-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <Link to="/" className="min-w-0 justify-self-start" onClick={() => setOpen(false)}>
-          <BrandLogo variant="inverted" />
+      <div className="container-page flex items-center justify-between gap-4 py-2.5 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <Link
+          to="/"
+          className="inline-flex min-w-0 items-center justify-self-start"
+          onClick={() => setOpen(false)}
+        >
+          <BrandLogo variant="inverted" showSubtitle={false} />
         </Link>
 
         <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Navigasi Utama">
@@ -88,8 +92,8 @@ export function SiteHeader() {
               </SheetDescription>
 
               <div className="border-b border-border px-5 py-4 pr-12">
-                <Link to="/" onClick={() => setOpen(false)} className="inline-block">
-                  <BrandLogo />
+                <Link to="/" onClick={() => setOpen(false)} className="inline-flex items-center">
+                  <BrandLogo showSubtitle={false} />
                 </Link>
               </div>
 

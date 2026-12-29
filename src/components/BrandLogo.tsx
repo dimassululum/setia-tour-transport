@@ -3,9 +3,11 @@ import { cn } from "@/lib/utils";
 
 export function BrandLogo({
   variant = "default",
+  showSubtitle = true,
   className,
 }: {
   variant?: "default" | "onInk" | "inverted";
+  showSubtitle?: boolean;
   className?: string;
 }) {
   const onInk = variant === "onInk";
@@ -38,7 +40,7 @@ export function BrandLogo({
           <path d="M3 20h18" />
         </svg>
       </span>
-      <span className="min-w-0 leading-tight">
+      <span className={cn("min-w-0", showSubtitle ? "leading-tight" : "leading-none")}>
         <span
           className={cn(
             "block truncate font-display text-base font-bold",
@@ -51,18 +53,20 @@ export function BrandLogo({
         >
           {site.name}
         </span>
-        <span
-          className={cn(
-            "block truncate text-[10.5px] font-medium tracking-wide",
-            inverted
-              ? "text-slate-300"
-              : onInk
-                ? "text-ink-foreground/65"
-                : "text-muted-foreground",
-          )}
-        >
-          {site.legalEntity}
-        </span>
+        {showSubtitle && (
+          <span
+            className={cn(
+              "block truncate text-[10.5px] font-medium tracking-wide",
+              inverted
+                ? "text-slate-300"
+                : onInk
+                  ? "text-ink-foreground/65"
+                  : "text-muted-foreground",
+            )}
+          >
+            {site.legalEntity}
+          </span>
+        )}
       </span>
     </span>
   );
