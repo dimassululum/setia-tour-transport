@@ -135,22 +135,22 @@ function Home() {
     <>
       <section
         id="hero-section"
-        className="relative overflow-hidden border-b border-[#E2E8F0] bg-[#F8F7F4] text-[#0F2A44]"
+        className="relative flex min-h-[calc(100svh-57px)] items-center overflow-hidden border-b border-[#E2E8F0] bg-[#F8F7F4] text-[#0F2A44] lg:block lg:min-h-0"
       >
         <HeroTopographyPattern />
 
-        <div className="container-page relative py-8 sm:py-14 lg:py-16">
-          <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="container-page relative py-10 sm:py-12 lg:py-16">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <h1 className="text-[1.65rem] font-extrabold leading-[1.16] text-[#0F2A44] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.13]">
                 Jelajahi Bromo, Malang &amp; Batu dengan Nyaman dan Berkesan
               </h1>
-              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-base lg:mt-5 lg:text-[1.0625rem]">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base lg:mt-5 lg:text-[1.0625rem]">
                 Paket private trip keluarga, corporate gathering, hingga sewa armada berbadan hukum
                 resmi di Malang Raya.
               </p>
 
-              <div className="mt-5 flex flex-nowrap items-center gap-3 sm:mt-7">
+              <div className="mt-7 flex flex-nowrap items-center gap-3">
                 <a
                   href="#konsultasi"
                   className="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D96B16] px-5 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-[#C25B0E] sm:h-12 sm:px-6 sm:text-sm"
@@ -167,7 +167,7 @@ function Home() {
                 </Link>
               </div>
 
-              <div className="mt-5 inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3.5 py-2 text-[11.5px] font-medium text-[#0F2A44] shadow-xs sm:mt-7 sm:px-4 sm:text-[13px]">
+              <div className="mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3.5 py-2 text-[11.5px] font-medium text-[#0F2A44] shadow-xs sm:mt-7 sm:px-4 sm:text-[13px]">
                 <Check
                   className="h-3.5 w-3.5 shrink-0 text-pine"
                   strokeWidth={2.5}
@@ -184,7 +184,7 @@ function Home() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3.5 sm:gap-3">
                 <div className="col-span-2 aspect-[16/10] overflow-hidden rounded-[14px] bg-slate-200 shadow-soft sm:rounded-2xl">
                   <img
                     src={heroBromoImg}
